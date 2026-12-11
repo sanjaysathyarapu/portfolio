@@ -10,7 +10,6 @@ export const portfolio: PortfolioData = {
     siteDescription:
       "Full Stack Software Engineer with 4+ years building production systems at Goldman Sachs, Tech Mahindra, and Hexaware. Spring Boot, AWS, Kubernetes, and LangChain RAG pipelines.",
     siteUrl: "https://portfolio-sanjaysathyarapu.vercel.app",
-    ogImage: "/og-image.svg",
   },
 
   nav: [
@@ -225,7 +224,7 @@ export const portfolio: PortfolioData = {
     email: "sanjay@jobsmails.com",
     phone: "+1 (669) 588-7976",
     heading: "Always happy to connect",
-    subheading: "Drop me a line - I reply quickly",
+    subheading: "Drop me a line — I reply quickly",
     social: [
       { label: "GitHub", href: "https://github.com/sanjaysathyarapu" },
       {

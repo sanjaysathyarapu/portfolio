@@ -12,17 +12,14 @@ export function Education() {
       aria-labelledby="education-heading"
     >
       <RevealOnScroll>
-        <SectionHeading title="Education" />
+        <SectionHeading id="education-heading" title="Education" />
       </RevealOnScroll>
 
       <div className="space-y-6">
         {education.map((entry, index) => (
           <RevealOnScroll key={entry.degree} delay={index * 80}>
             <article className="rounded-lg border border-border bg-surface p-6">
-              <h3
-                id={index === 0 ? "education-heading" : undefined}
-                className="font-display text-lg font-semibold text-ink"
-              >
+              <h3 className="font-display text-lg font-semibold text-ink">
                 {entry.degree}
               </h3>
               <p className="mt-1 text-sm text-muted">

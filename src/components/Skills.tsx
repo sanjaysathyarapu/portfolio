@@ -6,19 +6,20 @@ export function Skills() {
   const { skills } = portfolio;
 
   return (
-    <section id="skills" className="py-20 sm:py-28" aria-labelledby="skills-heading">
+    <section
+      id="skills"
+      className="py-20 sm:py-28"
+      aria-labelledby="skills-heading"
+    >
       <RevealOnScroll>
-        <SectionHeading title="Skills" />
+        <SectionHeading id="skills-heading" title="Skills" />
       </RevealOnScroll>
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         {skills.map((group, index) => (
           <RevealOnScroll key={group.category} delay={index * 60}>
             <div>
-              <h3
-                id={index === 0 ? "skills-heading" : undefined}
-                className="mb-4 text-sm font-semibold uppercase tracking-wider text-accent"
-              >
+              <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-accent">
                 {group.category}
               </h3>
               <ul className="flex flex-wrap gap-2">

@@ -112,7 +112,7 @@ export function Header() {
 
               <button
                 type="button"
-                className="focus-ring rounded p-2 text-ink md:hidden"
+                className="focus-ring rounded p-2.5 text-ink md:hidden"
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}

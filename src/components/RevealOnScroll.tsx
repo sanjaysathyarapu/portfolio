@@ -7,6 +7,8 @@ interface RevealOnScrollProps {
   children: ReactNode;
   className?: string;
   delay?: number;
+  /** Element to render, so the wrapper can itself be a list item when needed. */
+  as?: "div" | "li";
 }
 
 /**
@@ -17,8 +19,10 @@ export function RevealOnScroll({
   children,
   className = "",
   delay = 0,
+  as = "div",
 }: RevealOnScrollProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const divRef = useRef<HTMLDivElement>(null);
+  const liRef = useRef<HTMLLIElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isVisible, setIsVisible] = useState(prefersReducedMotion);
 
@@ -28,7 +32,7 @@ export function RevealOnScroll({
       return;
     }
 
-    const element = ref.current;
+    const element = divRef.current ?? liRef.current;
     if (!element) return;
 
     const observer = new IntersectionObserver(
@@ -45,16 +49,21 @@ export function RevealOnScroll({
     return () => observer.disconnect();
   }, [prefersReducedMotion]);
 
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-500 ease-out motion-reduce:transition-none ${
-        isVisible
-          ? "translate-y-0 opacity-100"
-          : "translate-y-4 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"
-      } ${className}`}
-      style={{ transitionDelay: isVisible ? `${delay}ms` : "0ms" }}
-    >
+  const props = {
+    className: `transition-all duration-500 ease-out motion-reduce:transition-none ${
+      isVisible
+        ? "translate-y-0 opacity-100"
+        : "translate-y-4 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"
+    } ${className}`,
+    style: { transitionDelay: isVisible ? `${delay}ms` : "0ms" },
+  };
+
+  return as === "li" ? (
+    <li ref={liRef} {...props}>
+      {children}
+    </li>
+  ) : (
+    <div ref={divRef} {...props}>
       {children}
     </div>
   );
