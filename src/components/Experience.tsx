@@ -21,7 +21,7 @@ export function Experience() {
             as="li"
             key={`${entry.company}-${entry.dates}`}
             delay={index * 80}
-            className="relative mb-10 last:mb-0"
+            className="relative mb-8 last:mb-0"
           >
             {/* Timeline dot */}
             <span
@@ -36,18 +36,10 @@ export function Experience() {
               <p className="mt-1 text-sm text-muted">
                 {entry.company}
                 <span aria-hidden="true"> · </span>
+                {entry.location}
+                <span aria-hidden="true"> · </span>
                 <time>{entry.dates}</time>
               </p>
-              <ul className="mt-3 space-y-2">
-                {entry.bullets.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="relative pl-4 text-sm leading-relaxed text-muted before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-border"
-                  >
-                    {bullet}
-                  </li>
-                ))}
-              </ul>
             </div>
           </RevealOnScroll>
         ))}

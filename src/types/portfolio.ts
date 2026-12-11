@@ -31,8 +31,8 @@ export interface SkillGroup {
 export interface ExperienceEntry {
   title: string;
   company: string;
+  location: string;
   dates: string;
-  bullets: string[];
 }
 
 export interface EducationEntry {

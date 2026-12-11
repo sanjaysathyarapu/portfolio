@@ -83,33 +83,6 @@ export const portfolio: PortfolioData = {
       ],
       codeUrl: "https://github.com/RavirajWadnerkar/ClearCall",
     },
-    {
-      title: "LangChain RAG Trading Search",
-      description:
-        "Integrated LangChain RAG pipelines with OpenAI embeddings into trading APIs using PostgreSQL with pgvector for vector storage. Delivered 85% relevance semantic search over 10TB+ of market data for internal trading teams.",
-      techStack: [
-        "LangChain",
-        "OpenAI",
-        "PostgreSQL",
-        "pgvector",
-        "Spring Boot",
-        "AWS",
-      ],
-      note: "Enterprise project — not publicly available",
-    },
-    {
-      title: "Real-time LLM Chat Interface",
-      description:
-        "Built real-time LLM chat interfaces with the Vercel AI SDK and tRPC for global trading teams. Handles 2–3K concurrent sessions at sub-300ms streaming latency alongside a Next.js 15 dashboard that improved load speed by 30%.",
-      techStack: [
-        "Next.js 15",
-        "TypeScript",
-        "Vercel AI SDK",
-        "tRPC",
-        "AWS EKS",
-      ],
-      note: "Enterprise project — not publicly available",
-    },
   ],
 
   skills: [
@@ -181,32 +154,20 @@ export const portfolio: PortfolioData = {
     {
       title: "Full Stack Developer",
       company: "Goldman Sachs",
+      location: "USA",
       dates: "Aug 2025 — Present",
-      bullets: [
-        "Engineered Spring Boot 3.x microservices processing 150K+ daily transactions, reducing API latency by 20–25% through caching and query optimization.",
-        "Integrated LangChain RAG pipelines with OpenAI embeddings and pgvector, delivering 85% relevance semantic search over 10TB+ market data.",
-        "Rebuilt trading dashboard with Next.js 15 and TypeScript, improving load speed by 30% for global teams.",
-      ],
     },
     {
       title: "Software Engineer",
       company: "Tech Mahindra",
+      location: "India",
       dates: "Jan 2021 — Jul 2023",
-      bullets: [
-        "Built Node.js/Express APIs serving 500K+ users, doubling throughput to 1,000 RPS with 99.9% uptime using PostgreSQL.",
-        "Structured Terraform IaC across Azure AKS, reducing cloud spend by 20–25% ($80–100K savings) for 30+ microservices.",
-        "Led 8-person Agile@Scale squads, delivering 25% more features per sprint and reducing defects by 40%.",
-      ],
     },
     {
       title: "Software Engineer",
       company: "Hexaware Technologies",
+      location: "India",
       dates: "Jan 2019 — Dec 2019",
-      bullets: [
-        "Developed Java Spring Boot REST APIs handling 100–150K daily requests with 99.9% uptime across Oracle and SQL Server databases.",
-        "Automated CI/CD pipelines with Jenkins and Maven, reducing deployment cycles from 1 week to 2–3 days across 5–6 microservices.",
-        "Built responsive Angular dashboards, improving user satisfaction scores by 20% for 2–3K internal users.",
-      ],
     },
   ],
 
@@ -220,7 +181,7 @@ export const portfolio: PortfolioData = {
   ],
 
   contact: {
-    email: "sanjay@jobsmails.com",
+    email: "sanjaysathyarapusjsu@gmail.com",
     heading: "Always happy to connect",
     subheading: "Drop me a line — I reply quickly",
     social: [
