@@ -11,10 +11,6 @@ const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
 
 export function Contact() {
   const { contact } = portfolio;
-  const footerText = contact.footerText.replace(
-    "{year}",
-    new Date().getFullYear().toString()
-  );
 
   return (
     <section
@@ -64,9 +60,21 @@ export function Contact() {
         </div>
       </RevealOnScroll>
 
-      <footer className="mt-14 border-t border-border pt-8 text-center">
-        <p className="text-sm text-muted">{footerText}</p>
-      </footer>
     </section>
+  );
+}
+
+export function Footer() {
+  const footerText = portfolio.contact.footerText.replace(
+    "{year}",
+    new Date().getFullYear().toString()
+  );
+
+  return (
+    <footer className="relative z-10 mx-auto max-w-6xl px-5 pb-8 sm:px-8">
+      <p className="border-t border-border pt-8 text-center text-sm text-muted">
+        {footerText}
+      </p>
+    </footer>
   );
 }

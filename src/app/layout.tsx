@@ -23,6 +23,7 @@ const { seo } = portfolio;
 
 const themeInitScript = `
 (function () {
+  document.documentElement.classList.add("js");
   try {
     var source = localStorage.getItem("theme-source");
     if (source !== "manual" && localStorage.getItem("theme")) {

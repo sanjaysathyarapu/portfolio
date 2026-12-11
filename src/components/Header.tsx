@@ -14,8 +14,10 @@ export function Header() {
   const [activeSection, setActiveSection] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [hasFocus, setHasFocus] = useState(false);
   const scrolled = useScrolled(24);
-  const navbarVisible = useNavbarVisibility();
+  const navbarVisible = useNavbarVisibility() || hasFocus;
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -30,7 +32,7 @@ export function Header() {
             setActiveSection(id);
           }
         },
-        { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+        { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
       );
 
       observer.observe(element);
@@ -44,7 +46,10 @@ export function Header() {
     if (!menuOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -80,6 +85,10 @@ export function Header() {
       className="site-header fixed inset-x-0 top-0 z-50 bg-transparent"
       data-scrolled={showSolidHeader}
       data-visible={navbarVisible}
+      onFocus={() => setHasFocus(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setHasFocus(false);
+      }}
     >
       <div className="mx-auto max-w-6xl px-5 py-4 sm:px-8 sm:py-5">
         <div className="flex items-center justify-between gap-6">
@@ -111,6 +120,7 @@ export function Header() {
               <ThemeToggle />
 
               <button
+                ref={menuButtonRef}
                 type="button"
                 className="focus-ring rounded p-2.5 text-ink md:hidden"
                 aria-expanded={menuOpen}
