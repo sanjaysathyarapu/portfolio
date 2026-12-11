@@ -8,16 +8,15 @@ export const portfolio: PortfolioData = {
   seo: {
     siteTitle: "Sanjay Sathyarapu — Full Stack Software Engineer",
     siteDescription:
-      "Full Stack Software Engineer with 4+ years building production systems at Goldman Sachs, Tech Mahindra, and Hexaware. Spring Boot, AWS, Kubernetes, and LangChain RAG pipelines.",
+      "Full Stack Software Engineer with 4+ years building production systems at NeuroLeap, Tech Mahindra, and Hexaware — APIs, web apps, cloud infrastructure, and AI features.",
     siteUrl: "https://portfolio-sanjaysathyarapu.vercel.app",
   },
 
   nav: [
-    { label: "About", href: "#about" },
     { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
+    { label: "About", href: "#about" },
     { label: "Experience", href: "#experience" },
-    { label: "Education", href: "#education" },
+    { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
 
@@ -43,7 +42,7 @@ export const portfolio: PortfolioData = {
   },
 
   about: {
-    bio: "Full Stack Software Engineer with 4+ years of experience building and shipping production systems at Goldman Sachs, Tech Mahindra, and Hexaware. I work mostly with Spring Boot, AWS, and Kubernetes to build microservices that handle production traffic. Recently I've been diving into LangChain and RAG pipelines to help traders search through market data. Based in California, I care about clean code, system performance, and building stuff people want to use.",
+    bio: "Full Stack Software Engineer with 4+ years of experience building and shipping production systems at NeuroLeap, Tech Mahindra, and Hexaware. I work across the stack — APIs and services, web frontends, and cloud infrastructure — and lately on AI features like retrieval-augmented search and voice assistants. Based in California, I care about clean code, system performance, and building stuff people want to use.",
     stats: [
       { label: "Years experience", value: "4+" },
       { label: "Companies", value: "3" },
@@ -93,6 +92,7 @@ export const portfolio: PortfolioData = {
         "TypeScript",
         "Java (8–21)",
         "Python",
+        "C#",
         "Go",
         "SQL",
         "PL/SQL",
@@ -115,6 +115,7 @@ export const portfolio: PortfolioData = {
       skills: [
         "Spring Boot",
         "Spring Cloud",
+        ".NET / ASP.NET Core",
         "Node.js",
         "Express",
         "FastAPI",
@@ -153,9 +154,9 @@ export const portfolio: PortfolioData = {
   experience: [
     {
       title: "Full Stack Developer",
-      company: "Goldman Sachs",
-      location: "USA",
-      dates: "Aug 2025 — Present",
+      company: "NeuroLeap",
+      location: "CA, USA",
+      dates: "Sep 2025 — Jun 2026",
     },
     {
       title: "Software Engineer",

@@ -13,14 +13,14 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="py-20 sm:py-28"
+      className="py-14 sm:py-20"
       aria-labelledby="projects-heading"
     >
       <RevealOnScroll>
         <SectionHeading
           id="projects-heading"
           title="Projects"
-          subtitle="Personal builds and production work — each with a measurable outcome."
+          subtitle="Things I've built and shipped — more on the way."
         />
       </RevealOnScroll>
 

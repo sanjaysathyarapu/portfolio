@@ -8,7 +8,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="py-20 sm:py-28"
+      className="py-14 sm:py-20"
       aria-labelledby="about-heading"
     >
       <RevealOnScroll>
@@ -17,7 +17,7 @@ export function About() {
           {about.bio}
         </p>
 
-        <dl className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <dl className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {about.stats.map((stat, index) => (
             <RevealOnScroll
               key={stat.label}

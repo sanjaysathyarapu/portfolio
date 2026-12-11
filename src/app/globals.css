@@ -14,7 +14,7 @@
     --color-accent-dark: #1e3d32;
     /* Layout — single source of truth for header / hero spacing */
     --site-header-height: 5rem;
-    --hero-content-offset: clamp(2.5rem, 12vh, 6rem);
+    --hero-content-offset: clamp(1.5rem, 8vh, 4rem);
     color-scheme: light;
   }
 
@@ -104,16 +104,15 @@
 
   .hero-section {
     display: flex;
-    min-height: calc(100vh - var(--site-header-height));
     flex-direction: column;
     justify-content: flex-start;
     padding-top: var(--hero-content-offset);
-    padding-bottom: 5rem;
+    padding-bottom: 2rem;
   }
 
   @media (min-width: 640px) {
     .hero-section {
-      padding-bottom: 7rem;
+      padding-bottom: 3rem;
     }
   }
 

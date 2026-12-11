@@ -7,7 +7,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ id, title, subtitle }: SectionHeadingProps) {
   return (
-    <div className="mb-12 sm:mb-16">
+    <div className="mb-8 sm:mb-10">
       <h2
         id={id}
         className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"

@@ -8,7 +8,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="py-20 sm:py-28"
+      className="py-14 sm:py-20"
       aria-labelledby="skills-heading"
     >
       <RevealOnScroll>
