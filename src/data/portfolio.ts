@@ -153,7 +153,7 @@ export const portfolio: PortfolioData = {
 
   experience: [
     {
-      title: "Full Stack Developer",
+      title: "Software Engineer",
       company: "NeuroLeap",
       location: "CA, USA",
       dates: "Sep 2025 — Jun 2026",
