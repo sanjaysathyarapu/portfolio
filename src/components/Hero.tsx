@@ -1,6 +1,5 @@
 import type { ComponentType } from "react";
 import { portfolio } from "@/data/portfolio";
-import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { RoleCard } from "@/components/RoleCard";
 import { WidgetCircle } from "@/components/WidgetCircle";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
@@ -19,7 +18,7 @@ export function Hero() {
       className="hero-section"
       aria-labelledby="hero-heading"
     >
-      <RevealOnScroll>
+      <div>
         <RoleCard roles={hero.roles} stagger={0} />
         <h1
           id="hero-heading"
@@ -70,7 +69,7 @@ export function Hero() {
           </span>
           <span className="text-sm text-muted">{hero.availability}</span>
         </div>
-      </RevealOnScroll>
+      </div>
     </section>
   );
 }

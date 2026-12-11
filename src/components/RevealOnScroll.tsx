@@ -42,7 +42,7 @@ export function RevealOnScroll({
           observer.unobserve(element);
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
     );
 
     observer.observe(element);
@@ -51,9 +51,7 @@ export function RevealOnScroll({
 
   const props = {
     className: `transition-all duration-500 ease-out motion-reduce:transition-none ${
-      isVisible
-        ? "translate-y-0 opacity-100"
-        : "translate-y-4 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"
+      isVisible ? "translate-y-0 opacity-100" : "reveal-pending"
     } ${className}`,
     style: { transitionDelay: isVisible ? `${delay}ms` : "0ms" },
   };

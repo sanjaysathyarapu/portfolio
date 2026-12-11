@@ -144,6 +144,20 @@
     transition-timing-function: ease-in-out;
   }
 
+  /* Content waits for its fade-in only when scripts are running, so
+     crawlers and no-JS visitors always see it. */
+  html.js .reveal-pending {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.js .reveal-pending {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   .role-cycle-text {
     transition:
       opacity 400ms ease-out,

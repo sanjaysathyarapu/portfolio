@@ -8,8 +8,9 @@ const SCROLL_DELTA_THRESHOLD = 4;
 /**
  * Navbar visibility:
  * - Always visible while the hero section is in the viewport
- * - Past hero: hides on scroll down, shows when cursor enters the top zone
- * - Touch devices: scroll up reveals the navbar (no hover cursor)
+ * - Past hero: hides on scroll down, shows on scroll up
+ * - Mouse users can also reveal it by moving the cursor to the top zone
+ * - Header.tsx keeps it visible while anything inside has keyboard focus
  */
 export function useNavbarVisibility(): boolean {
   const [visible, setVisible] = useState(true);
@@ -62,14 +63,7 @@ export function useNavbarVisibility(): boolean {
 
       if (Math.abs(delta) < SCROLL_DELTA_THRESHOLD) return;
 
-      if (delta > 0) {
-        setVisible(false);
-        return;
-      }
-
-      if (!canUseCursorRef.current) {
-        setVisible(true);
-      }
+      setVisible(delta < 0);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -82,11 +76,6 @@ export function useNavbarVisibility(): boolean {
 
       if (event.clientY <= TOP_ZONE_PX) {
         setVisible(true);
-        return;
-      }
-
-      if (!heroInViewRef.current) {
-        setVisible(false);
       }
     };
 
