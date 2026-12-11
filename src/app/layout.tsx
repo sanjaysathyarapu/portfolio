@@ -50,14 +50,6 @@ export const metadata: Metadata = {
     description: seo.siteDescription,
     url: seo.siteUrl,
     siteName: seo.siteTitle,
-    images: [
-      {
-        url: seo.ogImage,
-        width: 1200,
-        height: 630,
-        alt: seo.siteTitle,
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
@@ -65,7 +57,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: seo.siteTitle,
     description: seo.siteDescription,
-    images: [seo.ogImage],
   },
 };
 

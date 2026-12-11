@@ -46,7 +46,6 @@ export interface SeoConfig {
   siteTitle: string;
   siteDescription: string;
   siteUrl: string;
-  ogImage: string;
 }
 
 export interface PortfolioData {

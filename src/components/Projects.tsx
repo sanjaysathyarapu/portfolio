@@ -18,6 +18,7 @@ export function Projects() {
     >
       <RevealOnScroll>
         <SectionHeading
+          id="projects-heading"
           title="Projects"
           subtitle="Personal builds and production work — each with a measurable outcome."
         />
@@ -32,10 +33,7 @@ export function Projects() {
           return (
             <RevealOnScroll key={project.title} delay={index * 80}>
               <article className="group flex h-full flex-col rounded-lg border border-border bg-surface p-6 transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                <h3
-                  id={index === 0 ? "projects-heading" : undefined}
-                  className="font-display text-xl font-semibold text-ink"
-                >
+                <h3 className="font-display text-xl font-semibold text-ink">
                   {project.title}
                 </h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
@@ -65,7 +63,7 @@ export function Projects() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="focus-ring inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-light"
+                            className="focus-ring inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-light"
                           >
                             Live
                             <ExternalLinkIcon className="h-3.5 w-3.5" />
@@ -77,7 +75,7 @@ export function Projects() {
                             href={project.codeUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="focus-ring inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
+                            className="focus-ring inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-accent"
                           >
                             Code
                             <ExternalLinkIcon className="h-3.5 w-3.5" />

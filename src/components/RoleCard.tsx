@@ -43,12 +43,11 @@ export function RoleCard({ roles, stagger = 0 }: RoleCardProps) {
     <WidgetCircle
       stagger={stagger}
       className="widget-circle-nav mb-4 border-transparent bg-transparent px-0 py-0 text-base font-medium text-accent"
-      aria-live="polite"
-      aria-atomic="true"
-      role="status"
-      aria-label={`Current role: ${displayRole}`}
     >
+      {/* Read once as a static list; the cycling text below is visual only. */}
+      <span className="sr-only">{roles.join(", ")}</span>
       <span
+        aria-hidden="true"
         className={`role-cycle-text block min-w-[20ch] whitespace-nowrap text-left motion-reduce:transform-none ${
           visible ? "translate-y-0 opacity-100" : "-translate-y-1.5 opacity-0"
         }`}

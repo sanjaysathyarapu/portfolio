@@ -15,7 +15,7 @@ export function Contact() {
     "{year}",
     new Date().getFullYear().toString()
   );
-  const phoneHref = `tel:${contact.phone.replace(/\D/g, "")}`;
+  const phoneHref = `tel:+${contact.phone.replace(/\D/g, "")}`;
 
   return (
     <section
@@ -36,13 +36,13 @@ export function Contact() {
           <div className="mt-8 flex flex-col items-center gap-3">
             <a
               href={`mailto:${contact.email}`}
-              className="focus-ring font-display text-2xl font-medium text-accent transition-colors hover:text-accent-light sm:text-3xl"
+              className="focus-ring inline-flex min-h-11 items-center font-display text-2xl font-medium text-accent transition-colors hover:text-accent-light sm:text-3xl"
             >
               {contact.email}
             </a>
             <a
               href={phoneHref}
-              className="focus-ring text-lg text-muted transition-colors hover:text-accent"
+              className="focus-ring inline-flex min-h-11 items-center text-lg text-muted transition-colors hover:text-accent"
             >
               {contact.phone}
             </a>

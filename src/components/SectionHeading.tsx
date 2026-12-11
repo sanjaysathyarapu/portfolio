@@ -1,12 +1,17 @@
 interface SectionHeadingProps {
+  /** Lets the parent section point `aria-labelledby` at this heading. */
+  id?: string;
   title: string;
   subtitle?: string;
 }
 
-export function SectionHeading({ title, subtitle }: SectionHeadingProps) {
+export function SectionHeading({ id, title, subtitle }: SectionHeadingProps) {
   return (
     <div className="mb-12 sm:mb-16">
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      <h2
+        id={id}
+        className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+      >
         {title}
       </h2>
       {subtitle && (

@@ -25,7 +25,7 @@ export function Hero() {
           id="hero-heading"
           className="font-display text-5xl font-semibold leading-tight tracking-tight text-ink sm:text-6xl lg:text-7xl"
         >
-          {hero.name.split(" ")[0]}
+          {hero.name}
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
           {hero.pitch}
@@ -58,7 +58,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${link.label} (opens in new tab)`}
-                className="h-10 w-10 text-muted transition-colors hover:border-accent/50 hover:text-accent"
+                className="h-11 w-11 text-muted transition-colors hover:border-accent/50 hover:text-accent"
               >
                 {Icon && <Icon className="h-5 w-5" />}
               </WidgetCircle>
