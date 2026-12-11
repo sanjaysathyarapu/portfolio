@@ -57,7 +57,6 @@ export interface PortfolioData {
     roles: string[];
     pitch: string;
     availability: string;
-    cvPath: string;
     social: SocialLink[];
   };
   about: {
@@ -70,7 +69,6 @@ export interface PortfolioData {
   education: EducationEntry[];
   contact: {
     email: string;
-    phone: string;
     heading: string;
     subheading: string;
     social: SocialLink[];
