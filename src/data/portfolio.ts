@@ -33,7 +33,6 @@ export const portfolio: PortfolioData = {
     pitch:
       "I build software that works in the real world — backend systems, cloud infrastructure, and lately AI that helps people find what they need faster. I care about writing clear code and shipping things that are actually useful.",
     availability: "Open to new opportunities",
-    cvPath: "/Sanjay-Sathyarapu.pdf",
     social: [
       { label: "GitHub", href: "https://github.com/sanjaysathyarapu" },
       {
@@ -54,21 +53,6 @@ export const portfolio: PortfolioData = {
 
   projects: [
     {
-      title: "ClearCall",
-      description:
-        "AI-powered voice complaint system with speech-to-text transcription and automated response generation. Built a full-stack platform with JWT authentication, AWS S3 file storage, and a responsive React dashboard for processing customer voice submissions.",
-      techStack: [
-        "React",
-        "TypeScript",
-        "Flask",
-        "MySQL",
-        "AWS S3",
-        "OpenAI",
-        "Tailwind CSS",
-      ],
-      codeUrl: "https://github.com/RavirajWadnerkar/ClearCall",
-    },
-    {
       title: "Callwise",
       description:
         "Multi-tenant AI support assistant trained on each business's own documents. Uses RAG over Postgres with pgvector to ground answers, streams chat responses in real time, and lets customers talk to it by voice in the browser or by calling a Twilio phone line.",
@@ -83,6 +67,21 @@ export const portfolio: PortfolioData = {
       ],
       liveUrl: "https://callwise-three.vercel.app/demo",
       codeUrl: "https://github.com/sanjaysathyarapu/callwise",
+    },
+    {
+      title: "ClearCall",
+      description:
+        "AI-powered voice complaint system with speech-to-text transcription and automated response generation. Built a full-stack platform with JWT authentication, AWS S3 file storage, and a responsive React dashboard for processing customer voice submissions.",
+      techStack: [
+        "React",
+        "TypeScript",
+        "Flask",
+        "MySQL",
+        "AWS S3",
+        "OpenAI",
+        "Tailwind CSS",
+      ],
+      codeUrl: "https://github.com/RavirajWadnerkar/ClearCall",
     },
     {
       title: "LangChain RAG Trading Search",
@@ -222,7 +221,6 @@ export const portfolio: PortfolioData = {
 
   contact: {
     email: "sanjay@jobsmails.com",
-    phone: "+1 (669) 588-7976",
     heading: "Always happy to connect",
     subheading: "Drop me a line — I reply quickly",
     social: [

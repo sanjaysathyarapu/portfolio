@@ -38,13 +38,6 @@ export function Hero() {
           >
             Get in touch
           </a>
-          <a
-            href={hero.cvPath}
-            download
-            className="focus-ring inline-flex items-center rounded-md border border-border bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-          >
-            Download CV
-          </a>
         </div>
 
         <div className="mt-8 flex items-center gap-3">
