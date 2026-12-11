@@ -2,56 +2,73 @@ import { portfolio } from "@/data/portfolio";
 import { SectionHeading } from "@/components/SectionHeading";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
 
+type Row = {
+  key: string;
+  title: string;
+  detail: string;
+  dates: string;
+};
+
+/** Compact rows: title and organisation on the left, dates on the right. */
+function Rows({ label, rows }: { label: string; rows: Row[] }) {
+  return (
+    <div>
+      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wider text-accent">
+        {label}
+      </h3>
+      <ul className="divide-y divide-border border-y border-border">
+        {rows.map((row) => (
+          <li
+            key={row.key}
+            className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+          >
+            <p className="text-ink">
+              <span className="font-display font-semibold">{row.title}</span>
+              <span className="text-muted">
+                <span aria-hidden="true"> · </span>
+                {row.detail}
+              </span>
+            </p>
+            <time className="shrink-0 text-sm text-muted">{row.dates}</time>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Experience() {
-  const { experience } = portfolio;
+  const { experience, education } = portfolio;
 
   return (
     <section
       id="experience"
-      className="py-20 sm:py-28"
+      className="py-14 sm:py-20"
       aria-labelledby="experience-heading"
     >
       <RevealOnScroll>
         <SectionHeading id="experience-heading" title="Experience" />
+        <div className="space-y-10">
+          <Rows
+            label="Work"
+            rows={experience.map((entry) => ({
+              key: `${entry.company}-${entry.dates}`,
+              title: entry.title,
+              detail: `${entry.company}, ${entry.location}`,
+              dates: entry.dates,
+            }))}
+          />
+          <Rows
+            label="Education"
+            rows={education.map((entry) => ({
+              key: entry.degree,
+              title: entry.degree,
+              detail: `${entry.school}, ${entry.location}`,
+              dates: entry.dates,
+            }))}
+          />
+        </div>
       </RevealOnScroll>
-
-      <ol className="relative border-l border-border pl-8">
-        {experience.map((entry, index) => (
-          <RevealOnScroll
-            as="li"
-            key={`${entry.company}-${entry.dates}`}
-            delay={index * 80}
-            className="relative mb-10 last:mb-0"
-          >
-            {/* Timeline dot */}
-            <span
-              className="absolute -left-[2.125rem] top-1.5 h-3 w-3 rounded-full border-2 border-surface bg-accent"
-              aria-hidden="true"
-            />
-
-            <div>
-              <h3 className="font-display text-lg font-semibold text-ink">
-                {entry.title}
-              </h3>
-              <p className="mt-1 text-sm text-muted">
-                {entry.company}
-                <span aria-hidden="true"> · </span>
-                <time>{entry.dates}</time>
-              </p>
-              <ul className="mt-3 space-y-2">
-                {entry.bullets.map((bullet) => (
-                  <li
-                    key={bullet}
-                    className="relative pl-4 text-sm leading-relaxed text-muted before:absolute before:left-0 before:top-[0.6em] before:h-1 before:w-1 before:rounded-full before:bg-border"
-                  >
-                    {bullet}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </RevealOnScroll>
-        ))}
-      </ol>
     </section>
   );
 }

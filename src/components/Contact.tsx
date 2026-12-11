@@ -19,7 +19,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="py-20 sm:py-28"
+      className="py-14 sm:py-20"
       aria-labelledby="contact-heading"
     >
       <RevealOnScroll>
@@ -64,7 +64,7 @@ export function Contact() {
         </div>
       </RevealOnScroll>
 
-      <footer className="mt-20 border-t border-border pt-8 text-center">
+      <footer className="mt-14 border-t border-border pt-8 text-center">
         <p className="text-sm text-muted">{footerText}</p>
       </footer>
     </section>
